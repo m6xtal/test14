@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>syncviwer — смотрим вместе</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=room-modal-sync1">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar dashboard-topbar">
+      <a class="brand" href="/" aria-label="syncviwer">
+        <span class="brand-mark">▶</span><span class="brand-placeholder">Логотип</span>
+      </a>
+      <div class="project-name">syncviwer</div>
+      <button class="profile-button" id="profile-button" type="button">
+        <span class="avatar" id="profile-avatar">A</span>
+        <span class="profile-short">
+          <strong id="profile-username">Загрузка...</strong>
+          <small id="profile-method">Аккаунт</small>
+        </span>
+        <span class="profile-chevron">⌄</span>
+      </button>
+      <div class="profile-menu hidden" id="profile-menu">
+        <div class="profile-menu-id">ID: <strong id="profile-id">—</strong></div>
+        <div class="profile-menu-method" id="profile-menu-method">Метод входа: —</div>
+        <button id="logout-button" class="secondary-btn logout-button">Выйти</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-tab="create" type="button"><span>＋</span> Создать комнату</button>
+      <button class="tab" data-tab="mine" type="button"><span>▤</span> Мои комнаты</button>
+      <button class="tab" data-tab="join" type="button"><span>↗</span> Войти в другую комнату</button>
+    </nav>
+
+    <section class="dashboard-content">
+      <section class="tab-panel" id="panel-create">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> НОВОЕ ПРОСТРАНСТВО</div>
+          <h1>Создать <span>комнату.</span></h1>
+          <p class="lead">Создай комнату и пригласи друзей смотреть видео вместе.</p>
+        </div>
+        <form id="create-room-form" class="room-form panel">
+          <div class="room-form-heading">
+            <div><h2>Настройка комнаты</h2><p>Укажи название и ссылку на видео</p></div>
+          </div>
+          <label for="room-name">Название комнаты</label>
+          <div class="input-wrap"><span class="link-icon">✦</span><input id="room-name" maxlength="80" placeholder="Например, вечер кино" required></div>
+          <label for="room-video-url">Ссылка на видео</label>
+          <div class="input-wrap"><span class="link-icon">↗</span><input id="room-video-url" type="url" placeholder="https://rutube.ru/... или YouTube / VK Видео" required></div>
+          <p class="room-form-hint">Поддерживаются Rutube, YouTube и VK Видео</p>
+          <div class="room-form-actions">
+            <button type="button" class="secondary-btn" id="cancel-create-room">Отмена</button>
+            <button type="submit" class="primary-btn" id="submit-create-room">Создать комнату <span>→</span></button>
+          </div>
+          <div class="error" id="create-error" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="tab-panel hidden" id="panel-mine">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ТВОИ ПРОСТРАНСТВА</div>
+          <h1>Мои <span>комнаты.</span></h1>
+          <p class="lead">Комнаты, которые ты создал или в которые недавно заходил.</p>
+        </div>
+        <div class="room-list" id="room-list">
+          <div class="empty-state panel">Загружаем комнаты...</div>
+        </div>
+      </section>
+
+      <section class="tab-panel hidden" id="panel-join">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ПОДКЛЮЧЕНИЕ</div>
+          <h1>Войти в <span>комнату.</span></h1>
+          <p class="lead">Введи код приглашения, чтобы присоединиться к просмотру.</p>
+        </div>
+        <form id="join-room-form" class="room-form panel">
+          <label for="room-code">Код комнаты</label>
+          <div class="input-wrap"><span class="link-icon">#</span><input id="room-code" maxlength="12" placeholder="Например, A7K9Q2" required autocomplete="off"></div>
+          <button type="submit" class="primary-btn">Войти в комнату <span>→</span></button>
+          <div class="error" id="join-error" role="alert"></div>
+        </form>
+        <div class="recent-rooms-section">
+          <div class="recent-rooms-heading"><h2>Недавно посещённые</h2><span>Последние 6 комнат</span></div>
+          <div class="room-list" id="recent-room-list"><div class="empty-state panel">Загружаем историю...</div></div>
+        </div>
+      </section>
+    </section>
+
+
+
+    <div class="room-info-overlay hidden" id="room-info-overlay" role="dialog" aria-modal="true" aria-labelledby="room-info-title">
+      <section class="room-info-modal panel">
+        <div class="room-info-modal-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> ИНФОРМАЦИЯ О КОМНАТЕ</div><h2 id="room-info-title">Название комнаты</h2></div>
+          <button type="button" class="close-room-info" id="close-room-info" aria-label="Закрыть">×</button>
+        </div>
+        <div class="room-info-video">
+          <span>ВИДЕО ДЛЯ ПРОСМОТРА</span>
+          <strong id="room-info-video-title">Загружаем название видео...</strong>
+          <a id="room-info-video-link" href="#" target="_blank" rel="noopener noreferrer">Открыть ссылку на видео ↗</a>
+        </div>
+        <div class="room-info-code-block">
+          <div><span>КОД КОМНАТЫ</span><strong id="room-info-code">------</strong></div>
+          <button type="button" class="secondary-btn" id="copy-room-info-code">Копировать</button>
+        </div>
+        <p class="room-info-error" id="room-info-error" role="status"></p>
+        <div class="room-info-actions">
+          <button type="button" class="primary-btn" id="enter-room-from-modal">Перейти к просмотру <span>→</span></button>
+        </div>
+      </section>
+    </div>
+
+    <footer><span>SYNCVIWER © 2026</span><span>Смотри вместе · Будь на связи</span></footer>
+  </main>
+  <script src="/static/js/app.js?v=room-modal-sync1"></script>
+</body>
+</html>

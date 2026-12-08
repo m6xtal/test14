@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: syncviwer-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: syncviwer
+      POSTGRES_USER: syncviwer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-syncviwer_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syncviwer -d syncviwer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  syncviwer:
+    build: .
+    container_name: syncviwer
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://syncviwer:${POSTGRES_PASSWORD:-syncviwer_dev_password}@db:5432/syncviwer
+      SECRET_KEY: ${SECRET_KEY:-syncviwer-new-session-secret-2026-12-07-X8kP4mN9qR}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+    ports:
+      - "10900:10900"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  postgres_data:
+  uploads_data:

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>Комната — syncviwer</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=owner-playback1">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar dashboard-topbar room-topbar">
+      <a class="brand" href="/" aria-label="На главную"><span class="brand-mark">▶</span><span class="brand-placeholder">syncviwer</span></a>
+      <div class="project-name">syncviwer</div>
+      <a class="secondary-btn room-back" href="/">← На главную</a>
+    </header>
+    <section class="room-page-content">
+      <div class="watch-heading room-page-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> СОВМЕСТНЫЙ ПРОСМОТР</div><h1 id="room-title">Загрузка комнаты...</h1></div>
+        <div class="room-invite"><span>КОД ПРИГЛАШЕНИЯ</span><strong id="room-code">------</strong><button class="secondary-btn" id="copy-room-code" type="button">Копировать код</button></div>
+      </div>
+      <div class="panel player-card room-player-card">
+        <div class="player-stage" id="player-stage"><div class="player-placeholder"><div class="loader"></div><span>Подготавливаем видео...</span></div></div>
+        <div class="player-footer"><div class="video-info"><span>ВИДЕО КОМНАТЫ</span><strong id="room-video-label">Загрузка...</strong></div><div class="sync-indicator" id="room-status">Вы в комнате</div></div>
+      </div>
+      <div class="room-page-bottom"><p class="notice" id="room-message">Поделись кодом с друзьями, чтобы они могли присоединиться.</p><button class="secondary-btn" id="leave-room" type="button">Вернуться к комнатам</button></div>
+      <div class="error" id="room-error" role="alert"></div>
+    </section>
+    <footer><span>SYNCVIWER © 2026</span><span>Смотри вместе · Будь на связи</span></footer>
+  </main>
+  <script src="/static/js/player.js?v=owner-playback1"></script>
+  <script src="/static/js/room.js?v=owner-playback1"></script>
+</body>
+</html>
